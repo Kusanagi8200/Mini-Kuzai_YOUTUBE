@@ -19,6 +19,7 @@ DEFAULT_MINI_KUZAI = Path("/root/GitHub-Mini-Kuzai/Mini-Kuzai")
 
 sys.path.insert(0, str(ROOT / "app"))
 from youtube_upload import normalize_description, validate_title  # noqa: E402
+from reviewed_editorial import EditorialError, required, reviewed_fields, verify_brief_copy
 
 
 class BriefValidationError(RuntimeError):
@@ -300,6 +301,15 @@ def validate_brief(
 
     if not blind_metrics or any(value != 0 for value in blind_metrics):
         fail("BLIND access safety invariant failed")
+
+    if required(step):
+        try:
+            expected = reviewed_fields(
+                mini_kuzai_root, step, source["gogit_report"], source_commit, report,
+            )
+            verify_brief_copy(brief, expected)
+        except EditorialError as exc:
+            raise BriefValidationError(str(exc)) from exc
 
     timeline = brief["timeline"]
 
