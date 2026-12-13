@@ -209,6 +209,22 @@ def validate_local_state(step: str, journal_path: Path) -> dict[str, str]:
         f"{description.strip()}\n\n"
         "#MiniKuzai #LocalAI #LLMFromScratch #OpenSource #TheKuzNetwork"
     )
+    if int(step[1:]) >= 85:
+        if sha256_file(brief_path) != row.get("brief_sha256"):
+            fail("FINAL Short brief SHA256 does not match worker journal")
+        linkedin = brief.get("linkedin")
+        if not isinstance(linkedin, dict):
+            fail("Reviewed LinkedIn editorial metadata missing")
+        linkedin_title = linkedin.get("title")
+        linkedin_text = linkedin.get("text")
+        if (
+            not isinstance(linkedin_title, str)
+            or not linkedin_title.strip()
+            or len(linkedin_title) > 200
+            or not isinstance(linkedin_text, str)
+            or not linkedin_text.strip()
+        ):
+            fail("Invalid reviewed LinkedIn editorial metadata")
     if len(linkedin_text) > 2800:
         fail("Derived LinkedIn commentary exceeds 2800 characters")
 
