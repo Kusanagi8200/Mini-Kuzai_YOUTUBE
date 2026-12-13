@@ -38,6 +38,7 @@ NARRATION_EXTENSION_SENTENCES = (
 
 sys.path.insert(0, str(ROOT / "app"))
 from youtube_upload import normalize_description  # noqa: E402
+from reviewed_editorial import EditorialError, required, reviewed_fields
 
 STEP_RE = re.compile(r"V([0-9]+)\Z")
 REPORT_RE = re.compile(
@@ -707,14 +708,30 @@ def main() -> int:
         args.mini_kuzai_root,
     )
 
-    brief = build_brief(
-        args.step,
-        receipt,
-        request,
-        report,
-        source_commit,
-    )
-    narration_seconds = fit_narration_to_voice_window(brief)
+    if required(args.step):
+        brief = {
+            "schema_version": 1,
+            "step": args.step,
+            "video_id": f"VIDEO-{args.step}-FINAL",
+            "source": {
+                "final_receipt": f"automation/dev-flow/receipts/{args.step}-final.json",
+                "gogit_report": request["report"],
+                "source_commit": source_commit,
+                "final_status": receipt["status"],
+            },
+            **reviewed_fields(
+                args.mini_kuzai_root, args.step, request["report"],
+                source_commit, report,
+            ),
+        }
+        narration_seconds = measure_narration_seconds(brief["narration"])
+        if not VOICE_SOURCE_MIN_SECONDS <= narration_seconds <= VOICE_SOURCE_MAX_SECONDS:
+            fail("Reviewed narration outside canonical voice timing window")
+    else:
+        brief = build_brief(
+            args.step, receipt, request, report, source_commit,
+        )
+        narration_seconds = fit_narration_to_voice_window(brief)
 
     output = (
         args.output.resolve()
@@ -749,7 +766,7 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except BriefGeneratorError as exc:
+    except (BriefGeneratorError, EditorialError) as exc:
         print("##### SECTION RESULTS FOR ASSISTANT ######")
         print("BRIEF_GENERATOR=BLOCKED")
         print(f"ERROR={exc}")

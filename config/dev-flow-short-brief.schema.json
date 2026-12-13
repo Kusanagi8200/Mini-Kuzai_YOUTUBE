@@ -138,6 +138,26 @@
           "const": "public"
         }
       }
+    },
+    "linkedin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "text"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2800
+        }
+      }
     }
   }
 }
