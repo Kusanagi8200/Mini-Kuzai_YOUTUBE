@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "step": "V84",
+  "video_id": "VIDEO-V84-FINAL",
+  "source": {
+    "final_receipt": "automation/dev-flow/receipts/V84-final.json",
+    "gogit_report": "reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json",
+    "source_commit": "52853ffb32452ba8396a6e71b2ed8544c95ab1da",
+    "final_status": "PUBLISHED"
+  },
+  "timeline": {
+    "duration_seconds": 60,
+    "segments": [
+      {
+        "duration_seconds": 12,
+        "badge": "V84",
+        "headline": "FINAL VERIFIED",
+        "body": "FROZEN FINAL-CHECKPOINT VALIDATION-ONLY MATCHED FLIP AGGREGATES"
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "V84",
+        "headline": "PRED BOTH",
+        "body": "MEASURED VALUE: 6"
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "V84",
+        "headline": "PRED BOTH WITHIN 1E3",
+        "body": "MEASURED VALUE: 0"
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "V84",
+        "headline": "PRED BOTH WITHIN 1E4",
+        "body": "MEASURED VALUE: 0"
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "V84",
+        "headline": "SAFETY BOUNDARY",
+        "body": "NO NEW TRAINING / BLIND CLOSED / NO SEMANTIC CLAIM"
+      }
+    ]
+  },
+  "narration": "Mini-Kuzai V84 has completed the frozen final-checkpoint VALIDATION-only matched flip aggregates. The FINAL DEV-FLOW receipt is published and the immutable GOGIT report passed. Key measurements include pred both 6; pred both within 1e3 0; pred both within 1e4 0. For this read-only control, the same frozen validation positions and the same diagnostic coordinate were reused after the previous validated stage. The comparison asks only whether the observed effect changed in scale. The result is a controlled numerical observation, not a semantic evaluation of the model. This keeps the comparison anchored to the same frozen experimental frame. This media summary does not authorize new training, does not open BLIND evaluation, and does not claim semantic competence or reasoning.",
+  "youtube": {
+    "title": "MINI-KUZAI V84 // FROZEN FINAL-CHECKPOINT VALIDATION-ONLY MATCHED FLIP AGGREGATES",
+    "description": "Mini-Kuzai V84 FINAL media summary for frozen final-checkpoint VALIDATION-only matched flip aggregates.\n\nVerified immutable report → PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001\nNo new training. BLIND evaluation remains closed. This publication does not claim semantic competence.\n\nBUILD LOCAL. KEEP CONTROL. OWN THE STACK.",
+    "tags": [
+      "Mini-Kuzai",
+      "THE KUZ NETWORK",
+      "LLM From Scratch",
+      "Local AI",
+      "V84"
+    ],
+    "publication_mode": "public"
+  }
+}
