@@ -110,8 +110,14 @@ Current action:
 - V83 GitHub media publication --> Discussion #15 comment #19617184
 - V83 cross-channel receipt --> `automation/publication-receipts/V83-final.json`
 - V83 automatic closure GOGIT --> `V83-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
-- current runtime state --> IDLE / ready for the next eligible FINAL receipt
-- next project action --> V84 has not started; `START-DEV-FLOW V84` is required before V84 scientific work
+- V84 genuine FINAL media flow --> VERIFIED / CLOSED (2026-12-13)
+- V84 YouTube --> PUBLIC / `6480xCb1-9E`
+- V84 LinkedIn native video --> PUBLISHED / `urn:li:ugcPost:7537892533402550273`
+- V84 GitHub media publication --> Discussion #22 comment #20366318
+- V84 cross-channel receipt --> `automation/publication-receipts/V84-final.json`
+- V84 automatic closure GOGIT --> `V84-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
+- latest verified publication --> V84 closed; current timer/service state requires local verification
+- next project action --> V85 has not started; `START-DEV-FLOW V85` is required before V85 scientific work
 - keep media publication independent from scientific validity
 - never let a media failure invalidate the scientific FINAL
 
@@ -257,6 +263,22 @@ V83 is the first scientific FINAL to complete the hardened V83+ bounded reconcil
 - automatic closure GOGIT --> `V83-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
 - scientific boundary --> training authorization false, BLIND access false
 - repository state after publication --> closed / ready for the next eligible FINAL
+
+## `V84 production result`
+
+Verified on 2026-12-13 after OAuth reauthorization -->
+
+- YouTube --> [PUBLIC / 6480xCb1-9E](https://www.youtube.com/shorts/6480xCb1-9E)
+- LinkedIn native video --> PUBLISHED / `urn:li:ugcPost:7537892533402550273`
+- LinkedIn video asset --> `urn:li:video:D5610AQFtnbewVyr9zA`
+- GitHub media fallback --> [Discussion #22 comment #20366318](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366318)
+- media duration --> 60 seconds
+- media SHA256 --> `7aebf2402a5fb320066948bf0ef49b0b134d0d5183d16ba50849bca473246633`
+- [Cross-channel receipt](automation/publication-receipts/V84-final.json) --> committed
+- [Automatic closure GOGIT](reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
+- scientific boundary --> training authorization false, BLIND access false
+
+Editorial limitation identified in the preserved V84 brief: the generic metric selector highlights 6 common events and two zero-valued boundary-band counts instead of the full 38/34/6 comparison. The generic narration incorrectly describes reuse of the same diagnostic coordinate, whereas V84 compared OLD and REFIT coordinates on identical validation positions. The authoritative scientific result is the [immutable V84 GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json). The published brief and media receipts are historical evidence and are not rewritten. Future editorial improvement is proposed, not implemented: contextualized platform-specific summaries checked against the scientific report.
 
 ## `V83+ hardened FINAL contract`
 
