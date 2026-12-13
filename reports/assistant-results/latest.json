@@ -1,20 +1,18 @@
 {
-  "generated_at_utc": "2026-12-13T14:54:00.805404+00:00",
+  "generated_at_utc": "2026-12-13T15:07:04.963178+00:00",
   "results": {
+    "BACKUP": "PASS",
     "BLIND_ACCESS": "0",
-    "FINAL_FLOW": "PASS",
-    "GITHUB": "PASS",
-    "LINKEDIN": "PASS",
-    "MEDIA_RECEIPT": "PASS",
-    "MEDIA_SHA256": "7aebf2402a5fb320066948bf0ef49b0b134d0d5183d16ba50849bca473246633",
-    "PUBLICATION_PERFORMED": "0",
-    "SCIENTIFIC_FINAL": "PASS",
-    "STEP": "V84",
-    "TRAINING_ALLOWED": "0",
-    "YOUTUBE": "PASS",
-    "YOUTUBE_VIDEO_ID": "6480xCb1-9E"
+    "GIT_REMOTE_SYNC": "PASS",
+    "MINI_KUZAI_SYNC": "PASS",
+    "MINI_KUZAI_YOUTUBE_SYNC": "PASS",
+    "NEXT_ACTION": "VPS_SYNC",
+    "SHA256_CHECK": "PASS",
+    "STEP_STATUS": "PASS",
+    "TRAINING_STARTED": "0",
+    "YOUTUBE_TIMER_STATE": "inactive"
   },
   "schema_version": 1,
-  "source_commit": "dad06d03e5d5084796c3f67569f3b4294e39e741",
-  "step_id": "V84-FINAL-DEV-FLOW-AUTO-VERIFY-001"
+  "source_commit": "a9b769917bf45070de257abbbad79b85ff22290d",
+  "step_id": "V84-MAJ-LOCAL-SYNC-001"
 }
