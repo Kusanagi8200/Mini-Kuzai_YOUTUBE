@@ -1,26 +1,22 @@
 {
-  "brief_sha256": "01a7baf8f9b4ac50eef08447b3aeb9c2f977d1cf6d35ccebdafd7651d28a91a1",
-  "cpu_count": 4,
-  "python_version": "3.12.3",
+  "generated_at_utc": "2026-12-13T15:33:40.874419+00:00",
   "results": {
+    "BACKUP": "PASS",
     "BLIND_ACCESS": "0",
-    "EDITORIAL_TEST_COUNT": "10",
-    "EDITORIAL_UNIT_TESTS": "PASS",
-    "MEDIA_PUBLICATION": "0",
-    "NEXT_ACTION": "REVIEW_EDITORIAL_PREFLIGHT",
+    "EDITORIAL_CPU_PREFLIGHT": "PASS",
+    "EDITORIAL_POLICY_DOCUMENTED": "PASS",
+    "EDITORIAL_REFACTOR": "MERGED",
+    "FHC2_SYNC": "PASS",
+    "NEXT_ACTION": "V85_CPU_MIGRATION_DESIGN",
     "STEP_STATUS": "PASS",
+    "TIMER_ACTIVE": "PASS",
+    "TIMER_ENABLED": "PASS",
+    "TIMER_SCHEDULE": "PASS",
     "TRAINING_STARTED": "0",
-    "V84_BRIEF_INTEGRITY": "PASS",
-    "V84_GENERATOR_PROVENANCE": "PASS",
-    "V84_SCHEMA_PROVENANCE": "PASS",
-    "VERSION_GATE": "PASS"
+    "V84_MAINTENANCE": "CLOSED",
+    "V85_STATUS": "NOT_STARTED"
   },
-  "run_attempt": 1,
-  "run_id": 49127797695,
-  "runner_os": "Linux",
   "schema_version": 1,
-  "scientific_commit": "47053cea672558c6ac172083769fea4eb26ac61b",
-  "scientific_report_sha256": "48b5295d21c12bf82d6882aad71921329f3de03ccc42fb0d780f5528878939a9",
-  "source_commit": "54a53746e0c51e9e6f53374bb1848311da5b3116",
-  "step_id": "V84-MAJ-EDITORIAL-PREFLIGHT-001"
+  "source_commit": "e83a272a794c57055b6e5e8e5415009028180b22",
+  "step_id": "V84-MAJ-MAINTENANCE-CLOSURE-001"
 }
