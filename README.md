@@ -116,7 +116,10 @@ Current action:
 - V84 GitHub media publication --> Discussion #22 comment #20366318
 - V84 cross-channel receipt --> `automation/publication-receipts/V84-final.json`
 - V84 automatic closure GOGIT --> `V84-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
-- latest verified publication --> V84 closed; current timer/service state requires local verification
+- latest verified publication --> V84 closed
+- V84 maintenance --> CLOSED / [GOGIT PASS](reports/assistant-results/history/V84-MAJ-MAINTENANCE-CLOSURE-001.json)
+- timer active, enabled and schedule verified on 2026-12-13
+- V85+ reviewed editorial --> implemented and merged / [CPU preflight PASS](reports/assistant-results/history/V84-MAJ-EDITORIAL-PREFLIGHT-001.json)
 - next project action --> V85 has not started; `START-DEV-FLOW V85` is required before V85 scientific work
 - keep media publication independent from scientific validity
 - never let a media failure invalidate the scientific FINAL
@@ -192,10 +195,10 @@ Complete setup procedure:
 validated Mini-Kuzai FINAL receipt
       |
       v
-deterministic committed Short brief
+committed Short brief (reviewed editorial mandatory for V85+)
       |
       v
-Piper source-duration verification / bounded adaptation
+Piper source-duration verification / legacy adaptation only before V85
       |
       v
 canonical 60-second audited MP4
@@ -278,7 +281,7 @@ Verified on 2026-12-13 after OAuth reauthorization -->
 - [Automatic closure GOGIT](reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
 - scientific boundary --> training authorization false, BLIND access false
 
-Editorial limitation identified in the preserved V84 brief: the generic metric selector highlights 6 common events and two zero-valued boundary-band counts instead of the full 38/34/6 comparison. The generic narration incorrectly describes reuse of the same diagnostic coordinate, whereas V84 compared OLD and REFIT coordinates on identical validation positions. The authoritative scientific result is the [immutable V84 GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json). The published brief and media receipts are historical evidence and are not rewritten. Future editorial improvement is proposed, not implemented: contextualized platform-specific summaries checked against the scientific report.
+Editorial limitation identified in the preserved V84 brief: the generic metric selector highlights 6 common events and two zero-valued boundary-band counts instead of the full 38/34/6 comparison. The generic narration incorrectly describes reuse of the same diagnostic coordinate, whereas V84 compared OLD and REFIT coordinates on identical validation positions. The authoritative scientific result is the [immutable V84 GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json). The published brief and media receipts are historical evidence and are not rewritten. For V85 and later, contextualized platform-specific editorial is implemented and merged. The V84 historical brief remains unchanged.
 
 ## `V83+ hardened FINAL contract`
 
@@ -289,12 +292,27 @@ From V83 onward -->
 - FINAL LinkedIn publication is exactly one native-video post
 - the worker may safely fast-forward a clean KUZ-DIN runtime after creating a recoverable backup branch
 - narration source duration is measured before the brief is committed
-- a short narration may receive bounded neutral context extensions to fit the 45-55 second source window
+- for V83-V84, a short narration may receive bounded neutral context extensions to fit the 45-55 second source window
+- for V85+, reviewed narration is never extended automatically and must pass the same timing gate
 - an overlong or otherwise invalid narration fails closed
 - the reconciler is bounded to eight passes
 - the final cross-channel receipt is re-audited read-only
 - the closure audit is published automatically through GOGIT
 - media failure never changes the scientific FINAL
+
+## `V85+ reviewed editorial contract`
+
+Implemented in [PR #2](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/2). Validated by GitHub-hosted CPU regression tests (10/10) and historical V84 schema/provenance checks. FHC2 synchronization and timer checks passed in the maintenance closure report.
+
+- reviewed English narration, five 12-second scenes, and distinct YouTube and LinkedIn metadata
+- committed editorial record bound to the immutable scientific report by SHA-256 and to the FINAL source commit
+- missing or changed editorial content blocks V85+ generation
+- numerical consistency is checked automatically, scientific interpretation requires explicit review
+- Piper source duration must be 45-55 seconds, with no automatic prose adaptation for V85+
+- no new runtime LLM subscription or API key
+- V85 scientific work has not started, no training or BLIND access is authorized
+
+See [reviewed editorial procedure](docs/REVIEWED-FINAL-EDITORIAL.md).
 
 ## `THE KUZ NETWORK maintenance`
 
