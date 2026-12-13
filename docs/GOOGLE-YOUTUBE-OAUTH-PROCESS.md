@@ -332,6 +332,12 @@ Official reference:
 
 https://developers.google.com/identity/protocols/oauth2/
 
+## `V84 OAuth recovery - 2026-12-13`
+
+The V84 FINAL media worker initially stopped before upload with Google OAuth `invalid_grant` during credential refresh. The timer was temporarily suspended. The existing private OAuth files were backed up and verified locally using SHA256; the existing Desktop client and both required scopes were retained. Authorization was renewed through the established loopback callback on port 8765, the refreshed credentials were checked against the exact target channel, and the token was replaced with mode 600. No upload occurred during reauthorization.
+
+The resumed V84 media flow subsequently completed YouTube public, LinkedIn native video and GitHub media fallback publication. The committed [V84 receipt](../automation/publication-receipts/V84-final.json) and [automatic closure GOGIT](../reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) confirm the successful publication. The cause of the original `invalid_grant` beyond Google rejecting the refresh is not established. Future timer state and refresh-token validity require local verification; no credential values or callback URLs are recorded.
+
 ## `Canonical VIDEO-001 note`
 
 The original private pilot used Video ID `pexXCUznWRk`.
