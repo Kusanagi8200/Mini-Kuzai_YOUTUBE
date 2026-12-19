@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from generate_dev_flow_short_brief import validate_provenance
+from linkedin_commentary import format_final_commentary
 from reviewed_editorial import EditorialError, reviewed_fields
 from validate_dev_flow_short_brief import validate_brief
 from youtube_upload import normalize_description
@@ -22,6 +23,10 @@ assert record["evidence"]["V85_HOSTED_INTEGRATION_JOBS_PASS"] == 2
 fields = reviewed_fields(mini, "V85", request["report"], commit, report)
 for key in ("timeline", "narration", "linkedin"):
     assert fields[key] == record[key]
+# Verify the future formatting contract against the real V85 copy without
+# altering the already-published V85 brief, receipt or post.
+header = "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V85 OK\n\n"
+assert format_final_commentary("V85", fields["linkedin"]["text"]) == header + record["linkedin"]["text"]
 assert fields["youtube"]["title"] == record["youtube"]["title"]
 assert fields["youtube"]["tags"] == record["youtube"]["tags"]
 description = fields["youtube"]["description"]
