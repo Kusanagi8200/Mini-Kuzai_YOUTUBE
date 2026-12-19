@@ -141,6 +141,10 @@ class CrossChannelMediaOrchestratorTests(unittest.TestCase):
                 github,
             )
             data = json.loads(path.read_text(encoding="utf-8"))
+            v85 = module.write_receipt("V85", state, linkedin, github)
+            tech = json.loads(v85.read_text(encoding="utf-8"))
+            self.assertEqual(tech["purpose"], "TECHNICAL_FINAL_DOWNSTREAM_MEDIA_PUBLICATION")
+            self.assertIs(tech["scientific_boundary"]["scientific_execution_completed"], False)
 
         boundary = data["scientific_boundary"]
         self.assertFalse(boundary["media_is_scientific_evidence"])
