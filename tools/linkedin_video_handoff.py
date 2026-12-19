@@ -206,8 +206,6 @@ def validate_local_state(step: str, journal_path: Path) -> dict[str, str]:
 
     linkedin_title = title.strip()[:200]
     linkedin_text = (
-        f"MINI-KUZAI // LLM FROM SCRATCH\n"
-        f"FLOW {step} OK\n\n"
         f"{description.strip()}\n\n"
         "#MiniKuzai #LocalAI #LLMFromScratch #OpenSource #TheKuzNetwork"
     )
