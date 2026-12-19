@@ -37,6 +37,12 @@ class GitHubMediaFallbackTests(unittest.TestCase):
         self.assertIn("AbCdEf12345", body)
         self.assertIn("NO", "NO")
 
+    def test_v85_technical_only_copy(self):
+        body = module.media_body("V85", self.state())
+        self.assertIn("scientific execution was not executed", body)
+        self.assertIn("technical FINAL", body)
+        self.assertNotIn("does not alter the scientific FINAL", body)
+
     def test_existing_identical_comment_is_idempotent(self):
         body = module.media_body("V81", self.state())
         comment = {
