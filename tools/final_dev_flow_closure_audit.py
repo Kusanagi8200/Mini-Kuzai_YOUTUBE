@@ -118,6 +118,12 @@ def verify_scientific_final(step: str, media_receipt: dict) -> None:
         fail("Scientific FINAL is not published")
     if final_receipt.get("source_commit") != source.get("scientific_source_commit"):
         fail("Scientific FINAL source commit mismatch")
+    if step == "V85" and (final_receipt.get("closure_scope") != "TECHNICAL_ONLY" or
+                           final_receipt.get("scientific_execution_completed") is not False or
+                           source.get("scientific_gogit_report") !=
+                           "reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json" or
+                           media_receipt.get("purpose") != "TECHNICAL_FINAL_DOWNSTREAM_MEDIA_PUBLICATION"):
+        fail("V85 technical FINAL audit scope mismatch")
 
 
 def child(tool: Path, step: str, journal: Path) -> dict[str, str]:
@@ -184,7 +190,11 @@ def main() -> int:
     print("##### SECTION RESULTS FOR ASSISTANT ######")
     print("FINAL_FLOW=PASS")
     print(f"STEP={args.step}")
-    print("SCIENTIFIC_FINAL=PASS")
+    if args.step == "V85":
+        print("TECHNICAL_FINAL=PASS")
+        print("SCIENTIFIC_EXECUTION=0")
+    else:
+        print("SCIENTIFIC_FINAL=PASS")
     print("YOUTUBE=PASS")
     print(f"YOUTUBE_VIDEO_ID={state['youtube_video_id']}")
     print("LINKEDIN=PASS")
