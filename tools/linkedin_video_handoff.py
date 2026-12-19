@@ -26,6 +26,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from linkedin_commentary import LinkedInCommentaryError, format_final_commentary
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_JOURNAL = Path(
     "/root/.local/state/mini-kuzai-youtube/dev-flow-short-worker.json"
@@ -225,8 +227,10 @@ def validate_local_state(step: str, journal_path: Path) -> dict[str, str]:
             or not linkedin_text.strip()
         ):
             fail("Invalid reviewed LinkedIn editorial metadata")
-    if len(linkedin_text) > 2800:
-        fail("Derived LinkedIn commentary exceeds 2800 characters")
+    try:
+        linkedin_text = format_final_commentary(step, linkedin_text)
+    except LinkedInCommentaryError as exc:
+        raise HandoffError(str(exc)) from exc
 
     return {
         "video": str(video),
