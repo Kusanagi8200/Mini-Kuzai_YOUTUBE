@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +14,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = ROOT / "tools" / "linkedin_video_handoff.py"
+sys.path.insert(0, str(ROOT / "tools"))
+from linkedin_commentary import LinkedInCommentaryError, format_final_commentary
 
 spec = importlib.util.spec_from_file_location(
     "linkedin_video_handoff",
@@ -43,8 +46,8 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def fixture(self):
-        video = self.temp_root / "work" / "worker-v81-final.mp4"
+    def fixture(self, step="V81", linkedin_text=None):
+        video = self.temp_root / "work" / f"worker-{step.lower()}-final.mp4"
         video.parent.mkdir(parents=True)
         video.write_bytes(b"verified-video")
         digest = hashlib.sha256(video.read_bytes()).hexdigest()
@@ -54,21 +57,23 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
             / "automation"
             / "dev-flow"
             / "short-briefs"
-            / "V81-final.json"
+            / f"{step}-final.json"
         )
         self.write_json(
             brief,
             {
                 "schema_version": 1,
-                "step": "V81",
-                "video_id": "VIDEO-V81-FINAL",
+                "step": step,
+                "video_id": f"VIDEO-{step}-FINAL",
                 "youtube": {
-                    "title": "MINI-KUZAI V81 // TEST CONTROL",
+                    "title": f"MINI-KUZAI {step} // TEST CONTROL",
                     "description": (
-                        "Mini-Kuzai V81 deterministic media summary.\n\n"
+                        f"Mini-Kuzai {step} deterministic media summary.\n\n"
                         "BUILD LOCAL. KEEP CONTROL. OWN THE STACK."
                     ),
                 },
+                **({"linkedin": {"title": "Reviewed title", "text": linkedin_text}}
+                   if linkedin_text is not None else {}),
             },
         )
 
@@ -78,11 +83,12 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
             {
                 "schema_version": 1,
                 "steps": {
-                    "V81": {
+                    step: {
                         "status": "PUBLIC_PUBLISHED",
                         "video_sha256": digest,
                         "youtube_video_id": "AbCdEf12345",
-                        "final_video_path": "work/worker-v81-final.mp4",
+                        "final_video_path": f"work/worker-{step.lower()}-final.mp4",
+                        "brief_sha256": hashlib.sha256(brief.read_bytes()).hexdigest(),
                     }
                 },
             },
@@ -111,7 +117,52 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
         self.assertEqual(state["video_sha256"], digest)
         self.assertEqual(state["youtube_video_id"], "AbCdEf12345")
         self.assertEqual(state["publication_id"], "MINI-KUZAI-V81-FINAL")
-        self.assertIn("FLOW V81 OK", state["linkedin_text"])
+        description = json.loads(brief.read_text())["youtube"]["description"]
+        self.assertEqual(
+            state["linkedin_text"],
+            "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V81 OK\n\n"
+            + description
+            + "\n\n#MiniKuzai #LocalAI #LLMFromScratch #OpenSource #TheKuzNetwork",
+        )
+
+    def test_reviewed_final_preserves_prose_and_adds_header(self):
+        step = "V99"
+        prose = "Reviewed engineering evidence.\n\nBUILD LOCAL. KEEP CONTROL. OWN THE STACK."
+        _video, brief, journal, _digest = self.fixture(step, prose)
+        with patch.object(module, "run", return_value=type("R", (), {"returncode": 0})()), \
+             patch.object(module, "git", return_value=brief.read_text(encoding="utf-8").rstrip("\n")):
+            state = module.validate_local_state(step, journal)
+        header = "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V99 OK\n\n"
+        self.assertEqual(state["linkedin_text"], header + prose)
+        self.assertEqual(state["linkedin_title"], "Reviewed title")
+        self.assertEqual(json.loads(brief.read_text())["linkedin"]["text"], prose)
+
+    def test_canonical_header_is_idempotent(self):
+        text = format_final_commentary("V99", "Reviewed prose.")
+        self.assertEqual(format_final_commentary("V99", text), text)
+        self.assertEqual(text.count("MINI-KUZAI // LLM FROM SCRATCH"), 1)
+        self.assertEqual(text.count("FLOW V99 OK"), 1)
+
+    def test_malformed_wrong_version_and_duplicate_headers_are_blocked(self):
+        correct = "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V99 OK\n\n"
+        for text in (
+            "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V98 OK\n\nBody.",
+            correct + correct + "Body.",
+            "FLOW V99 OK\n\nBody.",
+            "FLOW Vxx OK\n\nBody.",
+            "MINI-KUZAI  //  LLM FROM SCRATCH\n\nBody.",
+            "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V99 OK\nBody.",
+        ):
+            with self.subTest(text=text), self.assertRaises(LinkedInCommentaryError):
+                format_final_commentary("V99", text)
+
+    def test_limit_includes_header_and_never_truncates(self):
+        header = "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V99 OK\n\n"
+        body = "x" * (2800 - len(header))
+        self.assertEqual(format_final_commentary("V99", body), header + body)
+        self.assertEqual(len(format_final_commentary("V99", body)), 2800)
+        with self.assertRaises(LinkedInCommentaryError):
+            format_final_commentary("V99", body + "x")
 
     def test_sha_mismatch_is_blocked(self):
         _video, brief, journal, _digest = self.fixture()
@@ -151,7 +202,8 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
             },
         )()
 
-        with patch.object(module, "run", return_value=fake) as mocked:
+        with patch.object(module, "run", return_value=fake) as mocked, \
+             patch.object(module, "ssh_base", return_value=["ssh", "test-host"]):
             result = module.remote_preflight(
                 "83.228.192.116",
                 Path("/root/.ssh/id_ed25519_kuzdin"),

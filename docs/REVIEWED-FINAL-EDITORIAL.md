@@ -20,7 +20,7 @@ Required JSON fields:
 - timeline: five 12-second segments, canonical Short schema
 - narration: 80 to 900 characters, measured with Piper before FINAL (45 to 55 seconds)
 - youtube: title, description, tags, publication_mode public, canonical Short schema
-- linkedin: title (max 200 characters), platform-specific text (max 2800 characters)
+- linkedin: title (max 200 characters), platform-specific text (max 2800 characters including the canonical FINAL header)
 
 Use the canonical Short schema for the three existing content fields. The
 LinkedIn text must not be a copy of the YouTube description. Include concrete
@@ -51,3 +51,24 @@ and Discussion 38 instead. All evidence, narration, timeline, title, tags,
 LinkedIn copy and receipt provenance remain unchanged. Other versions retain
 the original rules. CI verifies the actual published metadata snapshot and
 validates the resulting Short without training, BLIND access or publication.
+
+## Canonical LinkedIn FINAL header
+
+All FINAL-DEV-FLOW LinkedIn native video posts use the exact two-line header,
+followed by a blank line and the reviewed editorial body:
+
+```text
+MINI-KUZAI // LLM FROM SCRATCH
+FLOW Vxx OK
+
+[Reviewed editorial body]
+```
+
+The shared publication-free formatter validates the version, prepends the
+header when absent, accepts an existing exact header once, and rejects
+malformed, duplicated or wrong-version reserved header lines. The 2800-character
+limit includes the full header and blank line; never truncate the reviewed body.
+The editorial preflight checks the final transport length and the LinkedIn
+handoff applies the formatter. The immutable editorial and Short brief remain
+unchanged. Existing published posts and publication receipts are not rewritten,
+and no publication is triggered by this maintenance or its tests.
