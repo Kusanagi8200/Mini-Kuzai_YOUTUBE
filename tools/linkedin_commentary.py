@@ -7,7 +7,8 @@ import re
 BRAND_HEADER = "MINI-KUZAI // LLM FROM SCRATCH"
 MAX_COMMENTARY_CHARS = 2800
 STEP_RE = re.compile(r"V[1-9][0-9]*\Z")
-FLOW_LINE_RE = re.compile(r"FLOW\s+V[0-9]+\s+OK\Z", re.IGNORECASE)
+BRAND_LINE_RE = re.compile(r"MINI-KUZAI\s*//\s*LLM\s+FROM\s+SCRATCH\Z", re.IGNORECASE)
+FLOW_LINE_RE = re.compile(r"FLOW\s+V[0-9A-Z]+\s+OK\Z", re.IGNORECASE)
 
 
 class LinkedInCommentaryError(ValueError):
@@ -39,7 +40,7 @@ def format_final_commentary(step: str, editorial: str) -> str:
     for line in body.splitlines():
         stripped = line.strip()
         if (
-            stripped.casefold() == BRAND_HEADER.casefold()
+            BRAND_LINE_RE.fullmatch(stripped)
             or FLOW_LINE_RE.fullmatch(stripped)
         ):
             raise LinkedInCommentaryError(
