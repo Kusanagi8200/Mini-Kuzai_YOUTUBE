@@ -9,6 +9,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from linkedin_commentary import LinkedInCommentaryError, format_final_commentary
+
 
 class EditorialError(RuntimeError):
     pass
@@ -147,6 +149,12 @@ def reviewed_fields(
         or not isinstance(record["timeline"], dict)
     ):
         raise EditorialError("Invalid or duplicated reviewed editorial content")
+    # Validate the actual future LinkedIn transport envelope before deriving
+    # a brief. Do not write the envelope into immutable reviewed prose.
+    try:
+        format_final_commentary(step, linkedin["text"])
+    except LinkedInCommentaryError as exc:
+        raise EditorialError(str(exc)) from exc
     fields = {key: record[key] for key in FIELDS}
     if technical_v85:
         # Keep the reviewed evidence and all other platform copy unchanged.
