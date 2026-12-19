@@ -110,6 +110,20 @@ class ReviewedEditorialTests(unittest.TestCase):
         with self.assertRaises(EditorialError):
             verify_brief_copy(changed, fields)
 
+    def test_header_length_is_checked_before_final(self):
+        self.record["linkedin"]["text"] = "x" * 2800
+        self.write(self.editorial, self.record)
+        with self.assertRaises(EditorialError):
+            self.load(self.save())
+
+    def test_wrong_version_header_is_blocked_before_final(self):
+        self.record["linkedin"]["text"] = (
+            "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V84 OK\n\nWrong version."
+        )
+        self.write(self.editorial, self.record)
+        with self.assertRaises(EditorialError):
+            self.load(self.save())
+
     def test_duplicate_platform_copy(self):
         self.record["linkedin"]["text"] = self.record["youtube"]["description"]
         self.write(self.editorial, self.record)
