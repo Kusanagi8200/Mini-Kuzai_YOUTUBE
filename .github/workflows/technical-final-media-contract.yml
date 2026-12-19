@@ -1,0 +1,31 @@
+name: Technical FINAL media contract
+on:
+  pull_request:
+    paths:
+      - 'tools/github_media_fallback.py'
+      - 'tools/cross_channel_media_orchestrator.py'
+      - 'tools/final_dev_flow_closure_audit.py'
+      - 'tests/test_*media*.py'
+      - '.github/workflows/technical-final-media-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/github_media_fallback.py
+            /tools/cross_channel_media_orchestrator.py
+            /tools/final_dev_flow_closure_audit.py
+            /tests/test_github_media_fallback.py
+            /tests/test_cross_channel_media_orchestrator.py
+            /tests/test_final_dev_flow_closure_audit.py
+      - run: |
+          python3 -m unittest discover -s tests -p test_github_media_fallback.py -v
+          python3 -m unittest discover -s tests -p test_cross_channel_media_orchestrator.py -v
+          python3 -m unittest discover -s tests -p test_final_dev_flow_closure_audit.py -v
+          git diff --check
