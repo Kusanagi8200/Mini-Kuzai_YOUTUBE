@@ -233,6 +233,10 @@ def validate_state(
     if receipt.get("status") != "PUBLISHED":
         fail("FINAL receipt is not PUBLISHED")
 
+    if step == "V85" and (receipt.get("closure_scope") != "TECHNICAL_ONLY" or
+                           receipt.get("scientific_execution_completed") is not False):
+        fail("V85 technical FINAL receipt scope mismatch")
+
     github_url = receipt.get("github_url", "")
     match = FINAL_URL_RE.fullmatch(github_url)
     if match is None:
@@ -263,8 +267,10 @@ def media_body(step: str, state: dict[str, str]) -> str:
         f"YouTube Short: {state['youtube_url']}\n\n"
         f"Media SHA256: {state['video_sha256']}\n\n"
         "GitHub media mode: YOUTUBE_PUBLIC_LINK_FALLBACK\n\n"
-        "This media publication is downstream communication only. "
-        "It does not alter the scientific FINAL, authorize training, "
+        "This media publication is downstream communication only. " +
+        (("V85 scientific execution was not executed; this is a technical FINAL. "
+          "It does not authorize training, ") if step == "V85" else
+         "It does not alter the scientific FINAL, authorize training, ") +
         "open BLIND evaluation, or establish semantic competence.\n\n"
         "---\n\n"
         + footer
