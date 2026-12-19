@@ -149,6 +149,8 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
             "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V98 OK\n\nBody.",
             correct + correct + "Body.",
             "FLOW V99 OK\n\nBody.",
+            "FLOW Vxx OK\n\nBody.",
+            "MINI-KUZAI  //  LLM FROM SCRATCH\n\nBody.",
             "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V99 OK\nBody.",
         ):
             with self.subTest(text=text), self.assertRaises(LinkedInCommentaryError):
