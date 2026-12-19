@@ -92,6 +92,12 @@ class ReviewedEditorialTests(unittest.TestCase):
         with self.assertRaises(EditorialError):
             self.load(self.save())
 
+    def test_binary_pass_metric_remains_forbidden(self):
+        self.record["evidence"] = {"V85_PASS": 1}
+        self.write(self.editorial, self.record)
+        with self.assertRaises(EditorialError):
+            self.load(self.save())
+
     def test_bool_metric(self):
         self.record["evidence"] = {"V85_PASS": True}
         self.write(self.editorial, self.record)

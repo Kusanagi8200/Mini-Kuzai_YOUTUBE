@@ -38,3 +38,16 @@ scientific Discussion is not replaced. Historic V81-V84 records remain unchanged
 
 CPU tests: python -m unittest discover -s tests -p test_reviewed_editorial.py -v
 No external publication or training is needed for these tests.
+
+## Immutable V85 technical FINAL compatibility
+
+V85 is an engineering closure, not a scientific execution. The published
+source snapshot remains immutable. Its integration-job count (2) is not a
+binary PASS flag, despite its legacy metric suffix. The exact pinned V85
+snapshot permits that single count and projects only the YouTube description
+into the existing no-URL, arrow-normalized format. The public evidence link
+remains in LinkedIn and the GitHub Discussion; YouTube names the repository
+and Discussion 38 instead. All evidence, narration, timeline, title, tags,
+LinkedIn copy and receipt provenance remain unchanged. Other versions retain
+the original rules. CI verifies the actual published metadata snapshot and
+validates the resulting Short without training, BLIND access or publication.

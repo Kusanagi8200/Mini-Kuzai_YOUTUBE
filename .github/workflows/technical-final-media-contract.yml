@@ -2,6 +2,11 @@ name: Technical FINAL media contract
 on:
   pull_request:
     paths:
+      - 'tools/reviewed_editorial.py'
+      - 'tools/generate_dev_flow_short_brief.py'
+      - 'tools/validate_dev_flow_short_brief.py'
+      - 'tests/test_reviewed_editorial.py'
+      - 'tests/verify_v85_published_editorial.py'
       - 'tools/github_media_fallback.py'
       - 'tools/cross_channel_media_orchestrator.py'
       - 'tools/final_dev_flow_closure_audit.py'
@@ -18,6 +23,14 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /requirements.txt
+            /app/youtube_upload.py
+            /config/dev-flow-short-brief.schema.json
+            /tools/reviewed_editorial.py
+            /tools/generate_dev_flow_short_brief.py
+            /tools/validate_dev_flow_short_brief.py
+            /tests/test_reviewed_editorial.py
+            /tests/verify_v85_published_editorial.py
             /tools/linkedin_video_handoff.py
             /tools/github_media_fallback.py
             /tools/cross_channel_media_orchestrator.py
@@ -25,8 +38,25 @@ jobs:
             /tests/test_github_media_fallback.py
             /tests/test_cross_channel_media_orchestrator.py
             /tests/test_final_dev_flow_closure_audit.py
+      - uses: actions/checkout@v4
+        with:
+          repository: Kusanagi8200/Mini-Kuzai
+          ref: f221e30bea02038f7e46ec3b023c9e9b4d1d73bf
+          fetch-depth: 2
+          path: v85-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /automation/dev-flow/receipts/V85-final.json
+            /automation/dev-flow/requests/V85-final.json
+            /automation/dev-flow/editorial/V85-final.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json
       - run: |
           python3 -m venv .venv
+          grep -E '^(google-|jsonschema)' requirements.txt > /tmp/media-contract-requirements.txt
+          .venv/bin/python -m pip install -r /tmp/media-contract-requirements.txt
+          .venv/bin/python -m unittest discover -s tests -p test_reviewed_editorial.py -v
+          .venv/bin/python tests/verify_v85_published_editorial.py "$GITHUB_WORKSPACE/v85-source"
           python3 -m unittest discover -s tests -p test_github_media_fallback.py -v
           python3 -m unittest discover -s tests -p test_cross_channel_media_orchestrator.py -v
           python3 -m unittest discover -s tests -p test_final_dev_flow_closure_audit.py -v
