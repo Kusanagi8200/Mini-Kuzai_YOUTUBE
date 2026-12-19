@@ -117,7 +117,13 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
         self.assertEqual(state["video_sha256"], digest)
         self.assertEqual(state["youtube_video_id"], "AbCdEf12345")
         self.assertEqual(state["publication_id"], "MINI-KUZAI-V81-FINAL")
-        self.assertIn("FLOW V81 OK", state["linkedin_text"])
+        description = json.loads(brief.read_text())["youtube"]["description"]
+        self.assertEqual(
+            state["linkedin_text"],
+            "MINI-KUZAI // LLM FROM SCRATCH\nFLOW V81 OK\n\n"
+            + description
+            + "\n\n#MiniKuzai #LocalAI #LLMFromScratch #OpenSource #TheKuzNetwork",
+        )
 
     def test_reviewed_final_preserves_prose_and_adds_header(self):
         step = "V99"
@@ -194,7 +200,8 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
             },
         )()
 
-        with patch.object(module, "run", return_value=fake) as mocked:
+        with patch.object(module, "run", return_value=fake) as mocked, \
+             patch.object(module, "ssh_base", return_value=["ssh", "test-host"]):
             result = module.remote_preflight(
                 "83.228.192.116",
                 Path("/root/.ssh/id_ed25519_kuzdin"),
