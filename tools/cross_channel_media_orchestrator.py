@@ -212,6 +212,11 @@ def local_state(step: str, journal_path: Path) -> dict[str, str]:
     ):
         fail("Short brief GOGIT report mismatch")
 
+    if step == "V85" and report != (
+        "reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json"
+    ):
+        fail("V85 technical FINAL report mismatch")
+
     return {
         "video_sha256": video_sha,
         "youtube_video_id": youtube_id,
@@ -251,6 +256,10 @@ def validate_existing_receipt(
         fail("Existing media receipt publication ID mismatch")
     if receipt.get("step") != step:
         fail("Existing media receipt step mismatch")
+
+    if step == "V85" and (receipt.get("purpose") != "TECHNICAL_FINAL_DOWNSTREAM_MEDIA_PUBLICATION" or
+                          (receipt.get("scientific_boundary") or {}).get("scientific_execution_completed") is not False):
+        fail("V85 technical media receipt scope mismatch")
 
     media = receipt.get("media")
     youtube = receipt.get("youtube")
@@ -406,7 +415,8 @@ def write_receipt(
         "schema_version": 1,
         "publication_id": f"MINI-KUZAI-{step}-FINAL",
         "step": step,
-        "purpose": "SCIENTIFIC_FINAL_DOWNSTREAM_MEDIA_PUBLICATION",
+        "purpose": ("TECHNICAL_FINAL_DOWNSTREAM_MEDIA_PUBLICATION" if step == "V85"
+                    else "SCIENTIFIC_FINAL_DOWNSTREAM_MEDIA_PUBLICATION"),
         "published_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {
             "scientific_final_receipt": state["scientific_final_receipt"],
@@ -440,6 +450,9 @@ def write_receipt(
             "blind_access_authorized": False,
         },
     }
+
+    if step == "V85":
+        payload["scientific_boundary"]["scientific_execution_completed"] = False
 
     fd, temporary = tempfile.mkstemp(
         prefix=f".{target.name}.",
