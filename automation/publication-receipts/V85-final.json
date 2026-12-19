@@ -1,0 +1,39 @@
+{
+  "github": {
+    "comment_url": "https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547308",
+    "discussion_url": "https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38",
+    "media_mode": "YOUTUBE_PUBLIC_LINK_FALLBACK",
+    "status": "PUBLISHED"
+  },
+  "linkedin": {
+    "post_urn": "urn:li:ugcPost:7540077197269590016",
+    "status": "PUBLISHED",
+    "video_urn": "urn:li:video:D4E10AQEVm3Q11_gOWw"
+  },
+  "media": {
+    "duration_ms": 60000,
+    "sha256": "7b67eb2c165b03174eb9aca5f0b717201194be5a8ea668b0842e182b101ad3cc"
+  },
+  "publication_id": "MINI-KUZAI-V85-FINAL",
+  "published_at_utc": "2026-12-19T15:34:56.091074+00:00",
+  "purpose": "TECHNICAL_FINAL_DOWNSTREAM_MEDIA_PUBLICATION",
+  "schema_version": 1,
+  "scientific_boundary": {
+    "blind_access_authorized": false,
+    "media_is_scientific_evidence": false,
+    "scientific_execution_completed": false,
+    "training_authorized": false
+  },
+  "source": {
+    "scientific_final_receipt": "automation/dev-flow/receipts/V85-final.json",
+    "scientific_gogit_report": "reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json",
+    "scientific_source_commit": "112934faf1f85f9e3d4d1ceada92dca52c0ed87f",
+    "short_brief": "automation/dev-flow/short-briefs/V85-final.json",
+    "short_brief_sha256": "5793eff5c9046d4df6f1440688c8184cd52ba900f0531a66c49157eaff8f8dc8"
+  },
+  "step": "V85",
+  "youtube": {
+    "status": "PUBLIC",
+    "video_id": "nU2TWAGcWio"
+  }
+}
