@@ -116,11 +116,13 @@ Current action:
 - V84 GitHub media publication --> Discussion #22 comment #20366318
 - V84 cross-channel receipt --> `automation/publication-receipts/V84-final.json`
 - V84 automatic closure GOGIT --> `V84-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
-- latest verified publication --> V84 closed
+- latest verified publication --> V85 technical FINAL / VERIFIED / GOGIT PASS
+- V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19).
+- LinkedIn FINAL header corrected in [PR #6](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/6); 34 regression tests passed; FHC2 main synchronization confirmed at `6fec3c0`.
 - V84 maintenance --> CLOSED / [GOGIT PASS](reports/assistant-results/history/V84-MAJ-MAINTENANCE-CLOSURE-001.json)
 - timer active, enabled and schedule verified on 2026-12-13
 - V85+ reviewed editorial --> implemented and merged / [CPU preflight PASS](reports/assistant-results/history/V84-MAJ-EDITORIAL-PREFLIGHT-001.json)
-- next project action --> V85 has not started; `START-DEV-FLOW V85` is required before V85 scientific work
+- next project action --> V86 controlled-corpus protocol and START; scientific execution requires separate authorization
 - keep media publication independent from scientific validity
 - never let a media failure invalidate the scientific FINAL
 
@@ -310,7 +312,7 @@ Implemented in [PR #2](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/2
 - numerical consistency is checked automatically, scientific interpretation requires explicit review
 - Piper source duration must be 45-55 seconds, with no automatic prose adaptation for V85+
 - no new runtime LLM subscription or API key
-- V85 scientific work has not started, no training or BLIND access is authorized
+- V85 real full-corpus scientific execution was deferred; no training or BLIND access is authorized
 
 See [reviewed editorial procedure](docs/REVIEWED-FINAL-EDITORIAL.md).
 
