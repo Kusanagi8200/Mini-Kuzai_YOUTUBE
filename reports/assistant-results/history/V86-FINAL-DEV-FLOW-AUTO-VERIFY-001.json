@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-20T14:46:28.171615+00:00",
+  "results": {
+    "BLIND_ACCESS": "0",
+    "FINAL_FLOW": "PASS",
+    "GITHUB": "PASS",
+    "LINKEDIN": "PASS",
+    "MEDIA_RECEIPT": "PASS",
+    "MEDIA_SHA256": "6eca85124cf7f8bb06e451bfb45dacb3158851aa560fef7ad3ce208894228a92",
+    "PUBLICATION_PERFORMED": "0",
+    "SCIENTIFIC_FINAL": "PASS",
+    "STEP": "V86",
+    "TRAINING_ALLOWED": "0",
+    "YOUTUBE": "PASS",
+    "YOUTUBE_VIDEO_ID": "fYm3IFbIbdA"
+  },
+  "schema_version": 1,
+  "source_commit": "e5c20a8a915808a65b872cd16ce647be23cfac34",
+  "step_id": "V86-FINAL-DEV-FLOW-AUTO-VERIFY-001"
+}
