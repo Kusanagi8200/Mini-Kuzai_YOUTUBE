@@ -104,7 +104,7 @@ def git(repo: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
-def verify_repo(repo: Path) -> str:
+def verify_repo(repo: Path, *, readonly: bool = False) -> str:
     if repo.is_symlink() or not repo.is_dir() or not (repo / ".git").is_dir():
         fail(f"Repository unavailable or unsafe: {repo}")
 
@@ -112,6 +112,12 @@ def verify_repo(repo: Path) -> str:
         fail(f"{repo.name} must be on main")
     if git(repo, "status", "--porcelain"):
         fail(f"{repo.name} worktree must be clean")
+
+    if readonly:
+        local = git(repo, "rev-parse", "HEAD")
+        if git(repo, "ls-remote", "origin", "refs/heads/main").split() != [local, "refs/heads/main"]:
+            fail(f"{repo.name} must be synchronized with remote main")
+        return local
 
     fetched = run(
         ["git", "fetch", "--no-tags", "origin", "main"],
@@ -283,8 +289,12 @@ def discussion_comments(number: str) -> tuple[str, str, list[dict]]:
     total = None
     discussion_id = ""
     discussion_url = ""
+    cursors = set()
+    seen_ids = set()
 
     while True:
+        if len(cursors) >= 100:
+            fail("Discussion pagination limit exceeded")
         fields = {
             "owner": OWNER,
             "repo": REPOSITORY,
@@ -314,12 +324,21 @@ def discussion_comments(number: str) -> tuple[str, str, list[dict]]:
         if not isinstance(comments, dict):
             fail("Discussion comments unavailable")
 
+        current_total = comments.get("totalCount")
+        if type(current_total) is not int or not 0 <= current_total <= 10000:
+            fail("Invalid Discussion comment count")
         if total is None:
-            total = comments.get("totalCount")
+            total = current_total
+        elif total != current_total:
+            fail("Discussion comment count changed during pagination")
 
         nodes = comments.get("nodes")
         if not isinstance(nodes, list):
             fail("Discussion comment nodes unavailable")
+        for node in nodes:
+            if not isinstance(node, dict) or not isinstance(node.get("id"), str) or not node["id"] or node["id"] in seen_ids:
+                fail("Invalid or repeated Discussion comment identity")
+            seen_ids.add(node["id"])
         collected.extend(nodes)
 
         page = comments.get("pageInfo")
@@ -329,8 +348,9 @@ def discussion_comments(number: str) -> tuple[str, str, list[dict]]:
             break
 
         cursor = page.get("endCursor")
-        if not isinstance(cursor, str) or not cursor:
+        if not isinstance(cursor, str) or not cursor or cursor in cursors:
             fail("Discussion pagination cursor invalid")
+        cursors.add(cursor)
 
     if not isinstance(total, int) or len(collected) != total:
         fail("Incomplete Discussion comment inventory")
@@ -436,15 +456,20 @@ def main() -> int:
         type=Path,
         default=MINI_KUZAI,
     )
-    parser.add_argument("--publish", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--publish", action="store_true")
+    mode.add_argument("--audit-only", action="store_true",
+                      help="Observe remote Git refs without updating local refs")
     args = parser.parse_args()
 
     match = STEP_RE.fullmatch(args.step)
     if match is None or int(match.group(1)) < 81:
         fail("GitHub media publication is limited to V81+")
 
-    youtube_head = verify_repo(ROOT)
-    mini_head = verify_repo(args.mini_kuzai_root)
+    if args.audit_only:
+        os.environ["GIT_OPTIONAL_LOCKS"] = "0"
+    youtube_head = verify_repo(ROOT, readonly=args.audit_only)
+    mini_head = verify_repo(args.mini_kuzai_root, readonly=args.audit_only)
     state = validate_state(
         args.step,
         args.journal,
