@@ -135,7 +135,7 @@ def child(tool: Path, step: str, journal: Path) -> dict[str, str]:
             step,
             "--journal",
             str(journal),
-            *(["--audit-only"] if tool == LINKEDIN else []),
+            *(["--audit-only"] if tool in (LINKEDIN, GITHUB_MEDIA) else []),
         ],
         timeout=240,
     )
@@ -186,7 +186,7 @@ def main() -> int:
         fail("GitHub media preflight failed")
     if github.get("PUBLICATION_STATE") != "EXISTS_IDENTICAL":
         fail("GitHub media comment is not verified identical")
-    if github.get("PUBLICATION_PERFORMED") != "0":
+    if github.get("PUBLICATION_PERFORMED") != "0" or github.get("PUBLISH_REQUESTED") != "0":
         fail("GitHub audit unexpectedly published")
 
     receipt_linkedin = media_receipt.get("linkedin") or {}
@@ -195,6 +195,9 @@ def main() -> int:
 
     if receipt_youtube.get("video_id") != state["youtube_video_id"]:
         fail("YouTube receipt identity mismatch")
+    if (github.get("YOUTUBE_VIDEO_ID") != state["youtube_video_id"]
+            or github.get("VIDEO_SHA256") != state["video_sha256"]):
+        fail("GitHub media identity mismatch")
     if github.get("MEDIA_COMMENT_URL") != receipt_github.get("comment_url"):
         fail("GitHub media comment receipt mismatch")
     if receipt_linkedin.get("status") != "PUBLISHED":
