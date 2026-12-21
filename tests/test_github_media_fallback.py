@@ -111,6 +111,28 @@ class GitHubMediaFallbackTests(unittest.TestCase):
                     allow_publish=True,
                 )
 
+    def page(self, total, ids, next_page=False, cursor=None):
+        return {"repository":{"discussion":{"id":"D1","number":81,
+            "url":"https://github.com/Kusanagi8200/Mini-Kuzai/discussions/81",
+            "comments":{"totalCount":total,"nodes":[{"id":i,"body":"example"} for i in ids],
+                        "pageInfo":{"hasNextPage":next_page,"endCursor":cursor}}}}}
+
+    def test_complete_live_comment_inventory(self):
+        pages = [self.page(2, ["a"], True, "cursor"), self.page(2, ["b"])]
+        with patch.object(module, "graphql", side_effect=pages):
+            self.assertEqual(len(module.discussion_comments("81")[2]), 2)
+
+    def test_incomplete_or_duplicate_comment_inventory_denied(self):
+        for pages in (
+            [self.page(2, ["a"], True, "cursor"), self.page(2, ["a"])],
+            [self.page(2, ["a"], True, "cursor"), self.page(3, ["b"])],
+            [self.page(3, ["a"], True, "cursor"), self.page(3, ["b"], True, "cursor")],
+            [self.page(2, ["a"])],
+        ):
+            with self.subTest(pages=pages), patch.object(module, "graphql", side_effect=pages):
+                with self.assertRaises(module.GitHubMediaError):
+                    module.discussion_comments("81")
+
 
 if __name__ == "__main__":
     unittest.main()
