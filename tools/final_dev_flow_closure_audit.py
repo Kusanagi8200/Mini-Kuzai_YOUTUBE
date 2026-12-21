@@ -135,12 +135,30 @@ def child(tool: Path, step: str, journal: Path) -> dict[str, str]:
             step,
             "--journal",
             str(journal),
+            *(["--audit-only"] if tool == LINKEDIN else []),
         ],
         timeout=240,
     )
     if result.returncode != 0:
         fail(f"{tool.name} verification failed")
     return parse_results(result.stdout)
+
+
+def verify_linkedin_journal(values: dict[str, str], receipt: dict) -> None:
+    """Verify exact, unique journal identities, not the live LinkedIn post."""
+    if (values.get("HANDOFF_PREFLIGHT") != "PASS"
+            or values.get("REMOTE_SYNC") != "UNCHANGED"
+            or values.get("EXISTING_PUBLICATION") != "1"
+            or values.get("EXISTING_PUBLICATION_COUNT") != "1"
+            or values.get("PUBLICATION_PERFORMED") != "0"
+            or values.get("PUBLISH_REQUESTED") != "0"
+            or values.get("LINKEDIN_EVIDENCE") != "KUZ_DIN_JOURNAL_ONLY"):
+        fail("LinkedIn read-only journal audit failed")
+    if (receipt.get("status") != "PUBLISHED"
+            or not receipt.get("post_urn") or not receipt.get("video_urn")
+            or values.get("LINKEDIN_POST_URN") != receipt["post_urn"]
+            or values.get("LINKEDIN_VIDEO_URN") != receipt["video_urn"]):
+        fail("LinkedIn journal receipt identity mismatch")
 
 
 def main() -> int:
@@ -161,12 +179,7 @@ def main() -> int:
     verify_scientific_final(args.step, media_receipt)
 
     linkedin = child(LINKEDIN, args.step, args.journal)
-    if linkedin.get("HANDOFF_PREFLIGHT") != "PASS":
-        fail("LinkedIn handoff preflight failed")
-    if linkedin.get("EXISTING_PUBLICATION") != "1":
-        fail("LinkedIn native video publication is not recorded")
-    if linkedin.get("PUBLICATION_PERFORMED") != "0":
-        fail("LinkedIn audit unexpectedly published")
+    verify_linkedin_journal(linkedin, media_receipt.get("linkedin") or {})
 
     github = child(GITHUB_MEDIA, args.step, args.journal)
     if github.get("GITHUB_MEDIA_PREFLIGHT") != "PASS":
