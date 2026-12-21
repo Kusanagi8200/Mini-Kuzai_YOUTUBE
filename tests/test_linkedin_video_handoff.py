@@ -233,6 +233,31 @@ class LinkedInVideoHandoffTests(unittest.TestCase):
                     remote_media_root="/var/lib/kuz-din/mini-kuzai-media",
                 )
 
+    def test_remote_audit_has_no_sync_writes(self):
+        fake = type("R", (), {"returncode": 0, "stdout":
+            "REMOTE_PREFLIGHT=PASS\nREMOTE_SYNC=UNCHANGED\nREMOTE_BACKUP=NONE\n"})()
+        with patch.object(module, "run", return_value=fake) as mocked, \
+             patch.object(module, "ssh_base", return_value=["ssh", "test-host"]):
+            result = module.remote_audit_preflight("test-host", Path("/unused"), "/opt/kuz-din")
+        command = mocked.call_args.args[0][-1]
+        self.assertIn("git ls-remote origin refs/heads/main", command)
+        self.assertNotIn("git fetch", command)
+        self.assertNotIn("git merge", command)
+        self.assertNotIn("backup/auto-media", command)
+        self.assertEqual(result["REMOTE_SYNC"], "UNCHANGED")
+
+    def test_duplicate_or_unknown_journal_count_denied(self):
+        for count in ("2", "3", "", "invalid"):
+            with self.subTest(count=count):
+                fake = type("R", (), {"returncode": 0, "stdout":
+                    f"EXISTING_PUBLICATION_COUNT={count}\nEXISTING_PUBLICATION=0\n"})()
+                with patch.object(module, "run", return_value=fake) as mocked, \
+                     patch.object(module, "ssh_base", return_value=["ssh", "test-host"]):
+                    with self.assertRaises(module.HandoffError):
+                        module.remote_existing_publication("test-host", Path("/unused"),
+                            "MINI-KUZAI-V999-FINAL", "a"*64, "/opt/kuz-din")
+                    self.assertIn("len(rows)==1", mocked.call_args.args[0][-1])
+
 
 if __name__ == "__main__":
     unittest.main()

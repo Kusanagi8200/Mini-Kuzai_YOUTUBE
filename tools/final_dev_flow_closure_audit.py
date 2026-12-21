@@ -15,6 +15,7 @@ MINI_KUZAI = Path("/root/GitHub-Mini-Kuzai/Mini-Kuzai")
 PYTHON = ROOT / ".venv" / "bin" / "python"
 LINKEDIN = ROOT / "tools" / "linkedin_video_handoff.py"
 GITHUB_MEDIA = ROOT / "tools" / "github_media_fallback.py"
+YOUTUBE_LIVE = ROOT / "tools" / "youtube_live_audit.py"
 DEFAULT_JOURNAL = Path(
     "/root/.local/state/mini-kuzai-youtube/dev-flow-short-worker.json"
 )
@@ -135,12 +136,38 @@ def child(tool: Path, step: str, journal: Path) -> dict[str, str]:
             step,
             "--journal",
             str(journal),
+            *(["--audit-only"] if tool in (LINKEDIN, GITHUB_MEDIA) else []),
         ],
         timeout=240,
     )
     if result.returncode != 0:
         fail(f"{tool.name} verification failed")
     return parse_results(result.stdout)
+
+
+def verify_youtube_live(video_id: str) -> None:
+    result = run([str(PYTHON), str(YOUTUBE_LIVE), "--video-id", video_id], timeout=90)
+    values = parse_results(result.stdout)
+    if (result.returncode != 0 or values.get("YOUTUBE_LIVE_PUBLIC") != "1"
+            or values.get("PUBLICATION_PERFORMED") != "0"):
+        fail("YouTube live public verification failed")
+
+
+def verify_linkedin_journal(values: dict[str, str], receipt: dict) -> None:
+    """Verify exact, unique journal identities, not the live LinkedIn post."""
+    if (values.get("HANDOFF_PREFLIGHT") != "PASS"
+            or values.get("REMOTE_SYNC") != "UNCHANGED"
+            or values.get("EXISTING_PUBLICATION") != "1"
+            or values.get("EXISTING_PUBLICATION_COUNT") != "1"
+            or values.get("PUBLICATION_PERFORMED") != "0"
+            or values.get("PUBLISH_REQUESTED") != "0"
+            or values.get("LINKEDIN_EVIDENCE") != "KUZ_DIN_JOURNAL_ONLY"):
+        fail("LinkedIn read-only journal audit failed")
+    if (receipt.get("status") != "PUBLISHED"
+            or not receipt.get("post_urn") or not receipt.get("video_urn")
+            or values.get("LINKEDIN_POST_URN") != receipt["post_urn"]
+            or values.get("LINKEDIN_VIDEO_URN") != receipt["video_urn"]):
+        fail("LinkedIn journal receipt identity mismatch")
 
 
 def main() -> int:
@@ -161,19 +188,14 @@ def main() -> int:
     verify_scientific_final(args.step, media_receipt)
 
     linkedin = child(LINKEDIN, args.step, args.journal)
-    if linkedin.get("HANDOFF_PREFLIGHT") != "PASS":
-        fail("LinkedIn handoff preflight failed")
-    if linkedin.get("EXISTING_PUBLICATION") != "1":
-        fail("LinkedIn native video publication is not recorded")
-    if linkedin.get("PUBLICATION_PERFORMED") != "0":
-        fail("LinkedIn audit unexpectedly published")
+    verify_linkedin_journal(linkedin, media_receipt.get("linkedin") or {})
 
     github = child(GITHUB_MEDIA, args.step, args.journal)
     if github.get("GITHUB_MEDIA_PREFLIGHT") != "PASS":
         fail("GitHub media preflight failed")
     if github.get("PUBLICATION_STATE") != "EXISTS_IDENTICAL":
         fail("GitHub media comment is not verified identical")
-    if github.get("PUBLICATION_PERFORMED") != "0":
+    if github.get("PUBLICATION_PERFORMED") != "0" or github.get("PUBLISH_REQUESTED") != "0":
         fail("GitHub audit unexpectedly published")
 
     receipt_linkedin = media_receipt.get("linkedin") or {}
@@ -182,10 +204,15 @@ def main() -> int:
 
     if receipt_youtube.get("video_id") != state["youtube_video_id"]:
         fail("YouTube receipt identity mismatch")
+    if (github.get("YOUTUBE_VIDEO_ID") != state["youtube_video_id"]
+            or github.get("VIDEO_SHA256") != state["video_sha256"]):
+        fail("GitHub media identity mismatch")
     if github.get("MEDIA_COMMENT_URL") != receipt_github.get("comment_url"):
         fail("GitHub media comment receipt mismatch")
     if receipt_linkedin.get("status") != "PUBLISHED":
         fail("LinkedIn receipt status invalid")
+
+    verify_youtube_live(state["youtube_video_id"])
 
     print("##### SECTION RESULTS FOR ASSISTANT ######")
     print("FINAL_FLOW=PASS")
@@ -196,8 +223,12 @@ def main() -> int:
     else:
         print("SCIENTIFIC_FINAL=PASS")
     print("YOUTUBE=PASS")
+    print("YOUTUBE_LIVE_PUBLIC=1")
     print(f"YOUTUBE_VIDEO_ID={state['youtube_video_id']}")
     print("LINKEDIN=PASS")
+    print("LINKEDIN_EVIDENCE=KUZ_DIN_JOURNAL_ONLY")
+    print("LINKEDIN_LIVE_HEADER=UNVERIFIED")
+    print("KUZAI_AGENTS_CLOSURE=NOT_EVALUATED")
     print("GITHUB=PASS")
     print("MEDIA_RECEIPT=PASS")
     print(f"MEDIA_SHA256={state['video_sha256']}")

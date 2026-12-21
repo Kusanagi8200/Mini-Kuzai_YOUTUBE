@@ -45,6 +45,7 @@ class FinalDevFlowClosureAuditTests(unittest.TestCase):
 
         args = mocked.call_args.args[0]
         self.assertNotIn("--publish", args)
+        self.assertIn("--audit-only", args)
         self.assertEqual(values["PUBLICATION_PERFORMED"], "0")
 
     def test_scientific_final_requires_matching_source_commit(self):
@@ -79,6 +80,45 @@ class FinalDevFlowClosureAuditTests(unittest.TestCase):
             with patch.object(module, "run", return_value=fake):
                 with self.assertRaises(module.ClosureAuditError):
                     module.verify_scientific_final("V83", media)
+
+    def test_exact_linkedin_journal_identity(self):
+        receipt = {"status":"PUBLISHED", "post_urn":"urn:li:ugcPost:123",
+                   "video_urn":"urn:li:video:abc"}
+        values = {"HANDOFF_PREFLIGHT":"PASS", "REMOTE_SYNC":"UNCHANGED",
+                  "EXISTING_PUBLICATION":"1", "EXISTING_PUBLICATION_COUNT":"1",
+                  "PUBLICATION_PERFORMED":"0", "PUBLISH_REQUESTED":"0",
+                  "LINKEDIN_EVIDENCE":"KUZ_DIN_JOURNAL_ONLY",
+                  "LINKEDIN_POST_URN":receipt["post_urn"],
+                  "LINKEDIN_VIDEO_URN":receipt["video_urn"]}
+        module.verify_linkedin_journal(values, receipt)
+        for key,value in (("REMOTE_SYNC","FAST_FORWARD"),
+                          ("EXISTING_PUBLICATION_COUNT","2"),
+                          ("LINKEDIN_POST_URN","urn:li:ugcPost:456"),
+                          ("LINKEDIN_VIDEO_URN","urn:li:video:def"),
+                          ("PUBLISH_REQUESTED","1"),
+                          ("LINKEDIN_EVIDENCE","UNKNOWN")):
+            with self.subTest(key=key), self.assertRaises(module.ClosureAuditError):
+                module.verify_linkedin_journal(dict(values, **{key:value}), receipt)
+
+    def test_youtube_live_proof_required(self):
+        for rc, stdout, passed in (
+            (0, "YOUTUBE_LIVE_PUBLIC=1\nPUBLICATION_PERFORMED=0\n", True),
+            (1, "YOUTUBE_LIVE_PUBLIC=1\nPUBLICATION_PERFORMED=0\n", False),
+            (0, "YOUTUBE_LIVE_PUBLIC=0\nPUBLICATION_PERFORMED=0\n", False),
+            (0, "YOUTUBE_LIVE_PUBLIC=1\nPUBLICATION_PERFORMED=1\n", False),
+            (0, "YOUTUBE=PASS\n", False),
+        ):
+            with self.subTest(rc=rc,stdout=stdout):
+                fake = type("R", (), {"returncode":rc,"stdout":stdout})()
+                with patch.object(module, "run", return_value=fake) as mocked:
+                    if passed:
+                        module.verify_youtube_live("AbCdEf12345")
+                        args = mocked.call_args.args[0]
+                        self.assertEqual(args[-2:], ["--video-id","AbCdEf12345"])
+                        self.assertNotIn("--publish",args)
+                    else:
+                        with self.assertRaises(module.ClosureAuditError):
+                            module.verify_youtube_live("AbCdEf12345")
 
 
 if __name__ == "__main__":

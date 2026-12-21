@@ -79,11 +79,17 @@ def git(*args: str) -> str:
     return result.stdout.strip()
 
 
-def verify_local_repo() -> str:
+def verify_local_repo(*, readonly: bool = False) -> str:
     if git("branch", "--show-current") != "main":
         fail("Handoff requires main branch")
     if git("status", "--porcelain"):
         fail("Handoff requires a clean worktree")
+
+    if readonly:
+        local = git("rev-parse", "HEAD")
+        if git("ls-remote", "origin", "refs/heads/main").split() != [local, "refs/heads/main"]:
+            fail("Local main differs from remote main")
+        return local
 
     fetched = run(
         ["git", "fetch", "--no-tags", "origin", "main"],
@@ -332,6 +338,34 @@ def remote_preflight(
     return values
 
 
+def remote_audit_preflight(host: str, key: Path, remote_root: str) -> dict[str, str]:
+    """Observe remote state without fetch, branch creation, or merge."""
+    command = (
+        "set -eu; export GIT_OPTIONAL_LOCKS=0; "
+        f"cd {shlex.quote(remote_root)}; "
+        "test \"$(git branch --show-current)\" = main; "
+        "test -z \"$(git status --porcelain)\"; "
+        "LOCAL=$(git rev-parse HEAD); "
+        "REMOTE=$(git ls-remote origin refs/heads/main); "
+        "test \"$REMOTE\" = \"$(printf '%s\\trefs/heads/main' \"$LOCAL\")\"; "
+        "test -x .venv/bin/python; "
+        "test -f tools/linkedin_video_post.py; "
+        "test -f /var/lib/kuz-din/linkedin-video-publications.json; "
+        "test \"$(stat -c %a /var/lib/kuz-din/linkedin-video-publications.json)\" = 600; "
+        "printf 'REMOTE_PREFLIGHT=PASS\\nREMOTE_SYNC=UNCHANGED\\nREMOTE_BACKUP=NONE\\n'; "
+        "printf 'REMOTE_HEAD=%s\\n' \"$LOCAL\""
+    )
+    result = run([*ssh_base(host, key), command], timeout=90)
+    if result.returncode != 0:
+        fail("KUZ-DIN read-only preflight failed")
+    values = parse_results(result.stdout)
+    if (values.get("REMOTE_PREFLIGHT") != "PASS"
+            or values.get("REMOTE_SYNC") != "UNCHANGED"
+            or values.get("REMOTE_BACKUP") != "NONE"):
+        fail("Unexpected KUZ-DIN audit state")
+    return values
+
+
 def remote_existing_publication(
     host: str,
     key: Path,
@@ -346,7 +380,8 @@ def remote_existing_publication(
         f"pid={publication_id!r}; sha={media_sha256!r}; "
         "rows=[r for r in d.get('publications',[]) "
         "if r.get('publication_id')==pid or r.get('media_sha256')==sha]; "
-        "r=rows[0] if rows else None; "
+        "r=rows[0] if len(rows)==1 else None; "
+        "print('EXISTING_PUBLICATION_COUNT='+str(len(rows))); "
         "print('EXISTING_PUBLICATION='+('1' if r else '0')); "
         "print('EXISTING_MATCH='+('1' if r and r.get('publication_id')==pid "
         "and r.get('media_sha256')==sha else '0')); "
@@ -365,8 +400,11 @@ def remote_existing_publication(
         fail("Unable to inspect KUZ-DIN video journal")
 
     values = parse_results(result.stdout)
-    if values.get("EXISTING_PUBLICATION") != "1":
+    count = values.get("EXISTING_PUBLICATION_COUNT")
+    if count == "0" and values.get("EXISTING_PUBLICATION") == "0":
         return None
+    if count != "1" or values.get("EXISTING_PUBLICATION") != "1":
+        fail("KUZ-DIN publication journal is ambiguous or incomplete")
     if values.get("EXISTING_MATCH") != "1":
         fail("KUZ-DIN journal contains a conflicting publication")
 
@@ -525,16 +563,22 @@ def main() -> int:
         "--remote-media-root",
         default=DEFAULT_REMOTE_MEDIA_ROOT,
     )
-    parser.add_argument("--publish", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--publish", action="store_true")
+    mode.add_argument("--audit-only", action="store_true",
+                      help="Disable all repository synchronization writes")
     args = parser.parse_args()
 
     match = STEP_RE.fullmatch(args.step)
     if match is None or int(match.group(1)) < 81:
         fail("LinkedIn handoff is limited to V81+")
 
-    head = verify_local_repo()
+    if args.audit_only:
+        os.environ["GIT_OPTIONAL_LOCKS"] = "0"
+    head = verify_local_repo(readonly=args.audit_only)
     state = validate_local_state(args.step, args.journal)
-    remote = remote_preflight(
+    preflight = remote_audit_preflight if args.audit_only else remote_preflight
+    remote = preflight(
         args.host,
         args.ssh_key,
         args.remote_root,
@@ -559,6 +603,11 @@ def main() -> int:
     print(f"VIDEO_SHA256={state['video_sha256']}")
     print(f"YOUTUBE_VIDEO_ID={state['youtube_video_id']}")
     print(f"EXISTING_PUBLICATION={int(existing is not None)}")
+    print(f"EXISTING_PUBLICATION_COUNT={int(existing is not None)}")
+    if existing is not None and not args.publish:
+        print("LINKEDIN_VIDEO_URN=" + existing["LINKEDIN_VIDEO_URN"])
+        print("LINKEDIN_POST_URN=" + existing["LINKEDIN_POST_URN"])
+    print("LINKEDIN_EVIDENCE=KUZ_DIN_JOURNAL_ONLY")
     print(f"PUBLISH_REQUESTED={int(args.publish)}")
 
     if not args.publish:
