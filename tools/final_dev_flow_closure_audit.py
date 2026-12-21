@@ -15,6 +15,7 @@ MINI_KUZAI = Path("/root/GitHub-Mini-Kuzai/Mini-Kuzai")
 PYTHON = ROOT / ".venv" / "bin" / "python"
 LINKEDIN = ROOT / "tools" / "linkedin_video_handoff.py"
 GITHUB_MEDIA = ROOT / "tools" / "github_media_fallback.py"
+YOUTUBE_LIVE = ROOT / "tools" / "youtube_live_audit.py"
 DEFAULT_JOURNAL = Path(
     "/root/.local/state/mini-kuzai-youtube/dev-flow-short-worker.json"
 )
@@ -144,6 +145,14 @@ def child(tool: Path, step: str, journal: Path) -> dict[str, str]:
     return parse_results(result.stdout)
 
 
+def verify_youtube_live(video_id: str) -> None:
+    result = run([str(PYTHON), str(YOUTUBE_LIVE), "--video-id", video_id], timeout=90)
+    values = parse_results(result.stdout)
+    if (result.returncode != 0 or values.get("YOUTUBE_LIVE_PUBLIC") != "1"
+            or values.get("PUBLICATION_PERFORMED") != "0"):
+        fail("YouTube live public verification failed")
+
+
 def verify_linkedin_journal(values: dict[str, str], receipt: dict) -> None:
     """Verify exact, unique journal identities, not the live LinkedIn post."""
     if (values.get("HANDOFF_PREFLIGHT") != "PASS"
@@ -203,6 +212,8 @@ def main() -> int:
     if receipt_linkedin.get("status") != "PUBLISHED":
         fail("LinkedIn receipt status invalid")
 
+    verify_youtube_live(state["youtube_video_id"])
+
     print("##### SECTION RESULTS FOR ASSISTANT ######")
     print("FINAL_FLOW=PASS")
     print(f"STEP={args.step}")
@@ -212,8 +223,12 @@ def main() -> int:
     else:
         print("SCIENTIFIC_FINAL=PASS")
     print("YOUTUBE=PASS")
+    print("YOUTUBE_LIVE_PUBLIC=1")
     print(f"YOUTUBE_VIDEO_ID={state['youtube_video_id']}")
     print("LINKEDIN=PASS")
+    print("LINKEDIN_EVIDENCE=KUZ_DIN_JOURNAL_ONLY")
+    print("LINKEDIN_LIVE_HEADER=UNVERIFIED")
+    print("KUZAI_AGENTS_CLOSURE=NOT_EVALUATED")
     print("GITHUB=PASS")
     print("MEDIA_RECEIPT=PASS")
     print(f"MEDIA_SHA256={state['video_sha256']}")
