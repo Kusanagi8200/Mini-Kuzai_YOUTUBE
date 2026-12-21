@@ -573,6 +573,8 @@ def main() -> int:
     if match is None or int(match.group(1)) < 81:
         fail("LinkedIn handoff is limited to V81+")
 
+    if args.audit_only:
+        os.environ["GIT_OPTIONAL_LOCKS"] = "0"
     head = verify_local_repo(readonly=args.audit_only)
     state = validate_local_state(args.step, args.journal)
     preflight = remote_audit_preflight if args.audit_only else remote_preflight
@@ -602,7 +604,7 @@ def main() -> int:
     print(f"YOUTUBE_VIDEO_ID={state['youtube_video_id']}")
     print(f"EXISTING_PUBLICATION={int(existing is not None)}")
     print(f"EXISTING_PUBLICATION_COUNT={int(existing is not None)}")
-    if existing is not None:
+    if existing is not None and not args.publish:
         print("LINKEDIN_VIDEO_URN=" + existing["LINKEDIN_VIDEO_URN"])
         print("LINKEDIN_POST_URN=" + existing["LINKEDIN_POST_URN"])
     print("LINKEDIN_EVIDENCE=KUZ_DIN_JOURNAL_ONLY")
