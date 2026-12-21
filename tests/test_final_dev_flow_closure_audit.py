@@ -100,6 +100,26 @@ class FinalDevFlowClosureAuditTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(module.ClosureAuditError):
                 module.verify_linkedin_journal(dict(values, **{key:value}), receipt)
 
+    def test_youtube_live_proof_required(self):
+        for rc, stdout, passed in (
+            (0, "YOUTUBE_LIVE_PUBLIC=1\nPUBLICATION_PERFORMED=0\n", True),
+            (1, "YOUTUBE_LIVE_PUBLIC=1\nPUBLICATION_PERFORMED=0\n", False),
+            (0, "YOUTUBE_LIVE_PUBLIC=0\nPUBLICATION_PERFORMED=0\n", False),
+            (0, "YOUTUBE_LIVE_PUBLIC=1\nPUBLICATION_PERFORMED=1\n", False),
+            (0, "YOUTUBE=PASS\n", False),
+        ):
+            with self.subTest(rc=rc,stdout=stdout):
+                fake = type("R", (), {"returncode":rc,"stdout":stdout})()
+                with patch.object(module, "run", return_value=fake) as mocked:
+                    if passed:
+                        module.verify_youtube_live("AbCdEf12345")
+                        args = mocked.call_args.args[0]
+                        self.assertEqual(args[-2:], ["--video-id","AbCdEf12345"])
+                        self.assertNotIn("--publish",args)
+                    else:
+                        with self.assertRaises(module.ClosureAuditError):
+                            module.verify_youtube_live("AbCdEf12345")
+
 
 if __name__ == "__main__":
     unittest.main()
