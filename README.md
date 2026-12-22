@@ -1,16 +1,18 @@
-# `Mini-Kuzai - YOUTUBE`
+# **`Mini-Kuzai - YOUTUBE`**
+
+[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE)&nbsp;![PROJECT](https://img.shields.io/badge/PROJECT-Mini--Kuzai_YOUTUBE-FFFFFF?style=flat-square)
 
 Automated YouTube Shorts pipeline for **Mini-Kuzai / THE KUZ NETWORK**.
 
 The project converts validated Mini-Kuzai development information into short vertical videos with a fixed visual identity, Piper narration, background music and controlled YouTube publication.
 
-## `Target YouTube channel`
+## **`Target YouTube channel`**
 
 - Channel --> [THE KUZ NETWORK](https://www.youtube.com/channel/UC9MDfq5s-6j_twe4xJH_XXA)
 - Channel ID --> `UC9MDfq5s-6j_twe4xJH_XXA`
 - usage --> canonical publication target for Mini-Kuzai Shorts
 
-## `Editorial order`
+## **`Editorial order`**
 
 The first video is a channel introduction, not a DEV-FLOW step video.
 
@@ -26,7 +28,7 @@ VIDEO-001 has no Vxx reference.
 
 Only later videos use the DEV-FLOW format.
 
-## `Canonical video format`
+## **`Canonical video format`**
 
 All generated videos use:
 
@@ -42,7 +44,7 @@ All generated videos use:
 - H.264 video
 - AAC stereo 48 kHz audio
 
-## `YouTube metadata policy`
+## **`YouTube metadata policy`**
 
 Descriptions for all Shorts follow these project constraints:
 
@@ -56,7 +58,7 @@ Descriptions for all Shorts follow these project constraints:
 
 Permanent project addresses are displayed inside the rendered video instead of the description.
 
-## `Current status`
+## **`Current status`**
 
 **STEP-07 --> COMPLETED / V83+ BOUNDED END-TO-END FINAL RECONCILIATION ACTIVE**
 
@@ -116,17 +118,19 @@ Current action:
 - V84 GitHub media publication --> Discussion #22 comment #20366318
 - V84 cross-channel receipt --> `automation/publication-receipts/V84-final.json`
 - V84 automatic closure GOGIT --> `V84-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
-- latest verified publication --> V85 technical FINAL / VERIFIED / GOGIT PASS
+- latest committed publication --> V86 scientific FINAL / HISTORICAL MEDIA RECEIPT / GOGIT PASS
 - V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19).
 - LinkedIn FINAL header corrected in [PR #6](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/6); 34 regression tests passed; FHC2 main synchronization confirmed at `6fec3c0`.
 - V84 maintenance --> CLOSED / [GOGIT PASS](reports/assistant-results/history/V84-MAJ-MAINTENANCE-CLOSURE-001.json)
 - timer active, enabled and schedule verified on 2026-12-13
 - V85+ reviewed editorial --> implemented and merged / [CPU preflight PASS](reports/assistant-results/history/V84-MAJ-EDITORIAL-PREFLIGHT-001.json)
-- next project action --> V86 controlled-corpus protocol and START; scientific execution requires separate authorization
+- V86 FINAL on 2026-12-20 --> [Scientific FINAL GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json), [GitHub FINAL](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/45#discussioncomment-20569226), [YouTube FINAL](https://www.youtube.com/shorts/fYm3IFbIbdA), [cross-channel receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V86-final.json), [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V86-FINAL-DEV-FLOW-AUTO-VERIFY-001.json).
+- The historical V86 FINAL receipt and automatic media closure are verified. The later [STEP 12-03E integration audit](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json) passed technical integration, START/FINAL runtime gates and YouTube live checks; LinkedIn evidence is journal-only, live header verification and full automatic closure remain unqualified. No republication or new START is authorized.
+- Next action --> operator review of future release gates; V87 remains paused.
 - keep media publication independent from scientific validity
 - never let a media failure invalidate the scientific FINAL
 
-## `Pre-V81 cross-channel publication validation`
+## **`Pre-V81 cross-channel publication validation`**
 
 `FLOW-PRESENTATION-001` is the completed non-scientific validation of the media path before V81.
 
@@ -160,7 +164,7 @@ Current implementation:
 - GitHub media publication --> Discussion #12 using the verified public YouTube link fallback
 - GitHub Discussions accepts MP4 attachments, but automated native Discussion attachment publication remains a separate integration gate
 
-## `Google Cloud / OAuth state`
+## **`Google Cloud / OAuth state`**
 
 Verified:
 
@@ -191,7 +195,7 @@ Complete setup procedure:
 
 [Google Cloud and YouTube OAuth setup](docs/GOOGLE-YOUTUBE-OAUTH-PROCESS.md)
 
-## `Target pipeline`
+## **`Target pipeline`**
 
 ```text
 validated Mini-Kuzai FINAL receipt
@@ -228,7 +232,7 @@ For V83+, the production worker performs a bounded reconciliation loop with at m
 
 YouTube publication failure never invalidates the underlying Mini-Kuzai scientific result.
 
-## `V81 production result`
+## **`V81 production result`**
 
 V81 is the first genuine V81+ FINAL to complete the full automatic cross-channel transaction.
 
@@ -240,7 +244,7 @@ V81 is the first genuine V81+ FINAL to complete the full automatic cross-channel
 - scientific boundary --> training authorization false, BLIND access false
 - repository state after publication --> clean and ready for the next eligible FINAL
 
-## `V82 production result`
+## **`V82 production result`**
 
 V82 is the second genuine scientific FINAL to complete the cross-channel media path.
 
@@ -254,7 +258,7 @@ V82 is the second genuine scientific FINAL to complete the cross-channel media p
 - scientific boundary --> training authorization false, BLIND access false
 - V82 publication is closed and the runtime smoke test is idle/success
 
-## `V83 production result`
+## **`V83 production result`**
 
 V83 is the first scientific FINAL to complete the hardened V83+ bounded reconciliation contract end to end.
 
@@ -269,7 +273,7 @@ V83 is the first scientific FINAL to complete the hardened V83+ bounded reconcil
 - scientific boundary --> training authorization false, BLIND access false
 - repository state after publication --> closed / ready for the next eligible FINAL
 
-## `V84 production result`
+## **`V84 production result`**
 
 Verified on 2026-12-13 after OAuth reauthorization -->
 
@@ -285,7 +289,7 @@ Verified on 2026-12-13 after OAuth reauthorization -->
 
 Editorial limitation identified in the preserved V84 brief: the generic metric selector highlights 6 common events and two zero-valued boundary-band counts instead of the full 38/34/6 comparison. The generic narration incorrectly describes reuse of the same diagnostic coordinate, whereas V84 compared OLD and REFIT coordinates on identical validation positions. The authoritative scientific result is the [immutable V84 GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json). The published brief and media receipts are historical evidence and are not rewritten. For V85 and later, contextualized platform-specific editorial is implemented and merged. The V84 historical brief remains unchanged.
 
-## `V83+ hardened FINAL contract`
+## **`V83+ hardened FINAL contract`**
 
 From V83 onward -->
 
@@ -302,7 +306,7 @@ From V83 onward -->
 - the closure audit is published automatically through GOGIT
 - media failure never changes the scientific FINAL
 
-## `V85+ reviewed editorial contract`
+## **`V85+ reviewed editorial contract`**
 
 Implemented in [PR #2](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/2). Validated by GitHub-hosted CPU regression tests (10/10) and historical V84 schema/provenance checks. FHC2 synchronization and timer checks passed in the maintenance closure report.
 
@@ -316,11 +320,11 @@ Implemented in [PR #2](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/2
 
 See [reviewed editorial procedure](docs/REVIEWED-FINAL-EDITORIAL.md).
 
-## `THE KUZ NETWORK maintenance`
+## **`THE KUZ NETWORK maintenance`**
 
-The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the five canonical THE KUZ NETWORK repositories. See [MAJ-THEKUZNETWORK.md](MAJ-THEKUZNETWORK.md).
+The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the nine canonical THE KUZ NETWORK repositories. See [MAJ-THEKUZNETWORK.md](MAJ-THEKUZNETWORK.md).
 
-## `Navigation`
+## **`Navigation`**
 
 | Area | Link |
 | --- | --- |
@@ -333,7 +337,7 @@ The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the fiv
 | Application code | [app/README.md](app/README.md) |
 | Assistant reports | [reports/assistant-results/README.md](reports/assistant-results/README.md) |
 
-## `Installation roadmap`
+## **`Installation roadmap`**
 
 | Step | Scope | Status |
 | --- | --- | --- |
@@ -346,7 +350,7 @@ The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the fiv
 | STEP-06 | Channel introduction pilot | **COMPLETED** |
 | STEP-07 | Mini-Kuzai FINAL-DEV-FLOW integration | **COMPLETED - V83+ BOUNDED END-TO-END RECONCILIATION ACTIVE** |
 
-## `Operating principles`
+## **`Operating principles`**
 
 - Work step by step and verify each change.
 - Back up an existing file before modifying it.
@@ -360,4 +364,4 @@ The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the fiv
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
