@@ -76,4 +76,4 @@ Next --> [STEP-04 - Piper narration and audio](STEP-04-PIPER-AUDIO.md)
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

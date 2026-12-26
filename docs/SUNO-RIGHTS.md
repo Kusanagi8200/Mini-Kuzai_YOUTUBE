@@ -51,4 +51,4 @@ No credential, invoice, subscription identifier or other private account informa
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

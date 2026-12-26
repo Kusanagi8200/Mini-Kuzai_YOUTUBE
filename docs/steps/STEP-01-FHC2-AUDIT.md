@@ -48,4 +48,4 @@ Next --> [STEP-02 - Assets](STEP-02-ASSETS.md)
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

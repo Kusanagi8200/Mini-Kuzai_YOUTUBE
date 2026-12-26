@@ -108,4 +108,4 @@ The V6 visual rules remain frozen. VIDEO-001 and V80 preserve their historical a
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
