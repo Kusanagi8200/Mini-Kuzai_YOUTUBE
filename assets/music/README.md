@@ -41,4 +41,4 @@ This earlier 56.016-second MP3 is retained for traceability but is **not canonic
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

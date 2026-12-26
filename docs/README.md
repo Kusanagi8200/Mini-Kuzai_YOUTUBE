@@ -27,4 +27,4 @@ OAuth secrets, tokens and private account details must never be committed to thi
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

@@ -19,4 +19,4 @@ Step-specific text is rendered dynamically and must not be baked into this asset
 
 ---
 
-**`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
