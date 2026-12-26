@@ -9,12 +9,26 @@ The project converts validated Mini-Kuzai development information into short ver
 
 ---
 
+#### **`TABLE OF CONTENTS`**
+
+Select a section to expand or collapse its contents. All sections are closed by default.
+
+<details>
+<summary><strong><code>TARGET YOUTUBE CHANNEL</code></strong></summary>
+
+---
+
 #### **`TARGET YOUTUBE CHANNEL`**
 
 - Channel --> [THE KUZ NETWORK](https://www.youtube.com/channel/UC9MDfq5s-6j_twe4xJH_XXA)
 - Channel ID --> `UC9MDfq5s-6j_twe4xJH_XXA`
 - usage --> canonical publication target for Mini-Kuzai Shorts
 
+
+</details>
+
+<details>
+<summary><strong><code>EDITORIAL ORDER</code></strong></summary>
 
 ---
 
@@ -35,6 +49,11 @@ VIDEO-001 has no Vxx reference.
 Only later videos use the DEV-FLOW format.
 
 
+</details>
+
+<details>
+<summary><strong><code>CANONICAL VIDEO FORMAT</code></strong></summary>
+
 ---
 
 #### **`CANONICAL VIDEO FORMAT`**
@@ -54,6 +73,11 @@ All generated videos use:
 - AAC stereo 48 kHz audio
 
 
+</details>
+
+<details>
+<summary><strong><code>YOUTUBE METADATA POLICY</code></strong></summary>
+
 ---
 
 #### **`YOUTUBE METADATA POLICY`**
@@ -70,6 +94,11 @@ Descriptions for all Shorts follow these project constraints:
 
 Permanent project addresses are displayed inside the rendered video instead of the description.
 
+
+</details>
+
+<details>
+<summary><strong><code>CURRENT STATUS</code></strong></summary>
 
 ---
 
@@ -146,6 +175,11 @@ Current action:
 - never let a media failure invalidate the scientific FINAL
 
 
+</details>
+
+<details>
+<summary><strong><code>PRE-V81 CROSS-CHANNEL PUBLICATION VALIDATION</code></strong></summary>
+
 ---
 
 #### **`PRE-V81 CROSS-CHANNEL PUBLICATION VALIDATION`**
@@ -183,6 +217,11 @@ Current implementation:
 - GitHub Discussions accepts MP4 attachments, but automated native Discussion attachment publication remains a separate integration gate
 
 
+</details>
+
+<details>
+<summary><strong><code>GOOGLE CLOUD / OAUTH STATE</code></strong></summary>
+
 ---
 
 #### **`GOOGLE CLOUD / OAUTH STATE`**
@@ -216,6 +255,11 @@ Complete setup procedure:
 
 [Google Cloud and YouTube OAuth setup](docs/GOOGLE-YOUTUBE-OAUTH-PROCESS.md)
 
+
+</details>
+
+<details>
+<summary><strong><code>TARGET PIPELINE</code></strong></summary>
 
 ---
 
@@ -257,6 +301,11 @@ For V83+, the production worker performs a bounded reconciliation loop with at m
 YouTube publication failure never invalidates the underlying Mini-Kuzai scientific result.
 
 
+</details>
+
+<details>
+<summary><strong><code>V81 PRODUCTION RESULT</code></strong></summary>
+
 ---
 
 #### **`V81 PRODUCTION RESULT`**
@@ -271,6 +320,11 @@ V81 is the first genuine V81+ FINAL to complete the full automatic cross-channel
 - scientific boundary --> training authorization false, BLIND access false
 - repository state after publication --> clean and ready for the next eligible FINAL
 
+
+</details>
+
+<details>
+<summary><strong><code>V82 PRODUCTION RESULT</code></strong></summary>
 
 ---
 
@@ -288,6 +342,11 @@ V82 is the second genuine scientific FINAL to complete the cross-channel media p
 - scientific boundary --> training authorization false, BLIND access false
 - V82 publication is closed and the runtime smoke test is idle/success
 
+
+</details>
+
+<details>
+<summary><strong><code>V83 PRODUCTION RESULT</code></strong></summary>
 
 ---
 
@@ -307,6 +366,11 @@ V83 is the first scientific FINAL to complete the hardened V83+ bounded reconcil
 - repository state after publication --> closed / ready for the next eligible FINAL
 
 
+</details>
+
+<details>
+<summary><strong><code>V84 PRODUCTION RESULT</code></strong></summary>
+
 ---
 
 #### **`V84 PRODUCTION RESULT`**
@@ -325,6 +389,11 @@ Verified on 2026-12-13 after OAuth reauthorization -->
 
 Editorial limitation identified in the preserved V84 brief: the generic metric selector highlights 6 common events and two zero-valued boundary-band counts instead of the full 38/34/6 comparison. The generic narration incorrectly describes reuse of the same diagnostic coordinate, whereas V84 compared OLD and REFIT coordinates on identical validation positions. The authoritative scientific result is the [immutable V84 GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json). The published brief and media receipts are historical evidence and are not rewritten. For V85 and later, contextualized platform-specific editorial is implemented and merged. The V84 historical brief remains unchanged.
 
+
+</details>
+
+<details>
+<summary><strong><code>V83+ HARDENED FINAL CONTRACT</code></strong></summary>
 
 ---
 
@@ -346,6 +415,11 @@ From V83 onward -->
 - media failure never changes the scientific FINAL
 
 
+</details>
+
+<details>
+<summary><strong><code>V85+ REVIEWED EDITORIAL CONTRACT</code></strong></summary>
+
 ---
 
 #### **`V85+ REVIEWED EDITORIAL CONTRACT`**
@@ -363,12 +437,22 @@ Implemented in [PR #2](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/2
 See [reviewed editorial procedure](docs/REVIEWED-FINAL-EDITORIAL.md).
 
 
+</details>
+
+<details>
+<summary><strong><code>THE KUZ NETWORK MAINTENANCE</code></strong></summary>
+
 ---
 
 #### **`THE KUZ NETWORK MAINTENANCE`**
 
 The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the nine canonical THE KUZ NETWORK repositories. See [MAJ-THEKUZNETWORK.md](MAJ-THEKUZNETWORK.md).
 
+
+</details>
+
+<details>
+<summary><strong><code>NAVIGATION</code></strong></summary>
 
 ---
 
@@ -386,6 +470,11 @@ The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the nin
 | Assistant reports | [reports/assistant-results/README.md](reports/assistant-results/README.md) |
 
 
+</details>
+
+<details>
+<summary><strong><code>INSTALLATION ROADMAP</code></strong></summary>
+
 ---
 
 #### **`INSTALLATION ROADMAP`**
@@ -402,6 +491,11 @@ The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the nin
 | STEP-07 | Mini-Kuzai FINAL-DEV-FLOW integration | **COMPLETED - V83+ BOUNDED END-TO-END RECONCILIATION ACTIVE** |
 
 
+</details>
+
+<details>
+<summary><strong><code>OPERATING PRINCIPLES</code></strong></summary>
+
 ---
 
 #### **`OPERATING PRINCIPLES`**
@@ -415,6 +509,8 @@ The ChatGPT operator command `MAJ-THEKUZNETWORK` audits and synchronizes the nin
 - Publish sanitized command results through GOGIT.
 - Update code and documentation after every completed project step.
 - YouTube failure must never invalidate a Mini-Kuzai scientific result.
+
+</details>
 
 ---
 
